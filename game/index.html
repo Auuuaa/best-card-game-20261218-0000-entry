@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gilded Menagerie — a clockwork card duel</title>
+<meta name="description" content="An art-deco clockwork zoo card game: play brass beasts into three enclosures, ring the bell, and out-curate six rival keepers.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Gilded Menagerie card game">
+  <div id="backdrop" aria-hidden="true">
+    <div class="sunburst"></div>
+    <div class="arch arch-left"></div>
+    <div class="arch arch-right"></div>
+    <div class="floor"></div>
+  </div>
+
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">✦</span> THE GILDED MENAGERIE <span class="brand-sub">est. 1927 · open-handed duels</span></div>
+    <div id="match-meta" class="match-meta"></div>
+    <nav class="top-actions" aria-label="Game actions">
+      <button id="btn-help" type="button" title="How to play (H)">? Rules</button>
+      <button id="btn-sound" type="button" title="Toggle sound (M)">♪ Sound on</button>
+      <button id="btn-restart" type="button" title="Restart match (R)">↻ Restart</button>
+    </nav>
+  </header>
+
+  <section id="rival-row" aria-label="Rival keeper and their open hand">
+    <div id="rival-plate" class="keeper-plate rival"></div>
+    <div id="rival-hand" class="rival-hand"></div>
+    <div id="intent" class="intent"></div>
+  </section>
+
+  <section id="board" aria-label="The three enclosures"></section>
+
+  <div id="ticker" aria-live="polite"></div>
+
+  <section id="player-row" aria-label="Your hand">
+    <div id="player-plate" class="keeper-plate player"></div>
+    <div id="player-hand" class="player-hand"></div>
+    <div id="bell-box">
+      <button id="btn-bell" type="button" title="End turn: every beast strikes (Space)">
+        <span class="bell-icon">🔔</span>
+        <span class="bell-label">Ring the Bell</span>
+        <span class="bell-sub">every beast strikes · Space</span>
+      </button>
+      <div id="hint" class="hint"></div>
+    </div>
+  </section>
+
+  <div id="fx" aria-hidden="true"></div>
+  <div id="overlay"></div>
+</main>
+<noscript><p style="padding:40px;font-family:Georgia,serif;font-size:20px;color:#f6ead2">
+  The Gilded Menagerie needs JavaScript to wind its clockwork beasts. Please enable it and reload.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>
