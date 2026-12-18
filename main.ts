@@ -1,4 +1,4 @@
-// BEATS! — entry packager (Node 22+, standard library only).
+// FUSE OR DIE — entry packager (Node 22+, standard library only).
 //
 // The game itself is the static site in game/ beside this file: index.html, its
 // stylesheet and its script, fully offline with no libraries and no network
@@ -29,8 +29,12 @@ const caps: DossierCaps = {
 };
 
 try {
-  if (!existsSync(join(here, 'game', 'index.html'))) {
-    throw new Error('game/index.html is missing beside main.ts — nothing to package');
+  // Preflight: the whole static site must sit beside this file, or the
+  // packaged entry would ship a page that cannot start.
+  for (const rel of ['game/index.html', 'game/style.css', 'game/game.js']) {
+    if (!existsSync(join(here, rel))) {
+      throw new Error(`${rel} is missing beside main.ts — nothing to package`);
+    }
   }
   mkdirSync(out, { recursive: true });
   cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -43,7 +47,7 @@ try {
   const shots = readdirSync(join(out, 'screenshots'))
     .filter((name) => !name.startsWith('.'))
     .sort();
-  console.log(`BEATS!: game/ and ${shots.length} screenshots (${shots.join(', ')}) copied to ${out}`);
+  console.log(`FUSE OR DIE: game/ and ${shots.length} screenshots (${shots.join(', ')}) copied to ${out}`);
   console.log(`dossier.json written (${dossier.length} bytes)`);
 } catch (err) {
   if (err instanceof DossierError) {

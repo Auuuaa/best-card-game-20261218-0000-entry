@@ -3,19 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BEATS! — Fire beats Leaf. Leaf beats Tide. Tide beats Fire.</title>
+<title>FUSE OR DIE — Merge pairs. Evolve monsters. Slay the Hollow King.</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="stage">
   <header id="topbar">
-    <div id="logo">BEATS<span class="bang">!</span></div>
-    <div id="triangle" aria-label="Fire beats Leaf, Leaf beats Tide, Tide beats Fire">
-      <span class="chip fire">FIRE</span><span class="arrow">beats</span>
-      <span class="chip leaf">LEAF</span><span class="arrow">beats</span>
-      <span class="chip tide">TIDE</span><span class="arrow">beats</span>
-      <span class="chip fire">FIRE</span>
-    </div>
+    <div id="logo">FUSE<span class="or"> or </span>DIE</div>
+    <div id="tagline">Merge pairs &middot; Evolve monsters &middot; Slay the Hollow King</div>
+    <div id="ladder" aria-label="Tower progress"></div>
     <div id="topbtns">
       <button id="btn-help" type="button" title="How to play (H)">? Help</button>
       <button id="btn-mute" type="button" title="Sound on/off (M)">Sound: on</button>
@@ -24,53 +20,46 @@
   </header>
 
   <main id="arena">
-    <!-- Rival side -->
-    <section id="rival-zone">
-      <div class="fighter-head">
-        <div id="rival-portrait" aria-hidden="true"></div>
-        <div class="fighter-meta">
-          <div id="rival-name">Pip the Sprout</div>
-          <div id="rival-tell">Tell: Pip loves LEAF — expect it often.</div>
+    <!-- Boss side -->
+    <section id="boss-zone">
+      <div id="boss-card">
+        <div id="boss-art" aria-hidden="true"></div>
+        <div id="boss-meta">
+          <div id="boss-name">Gloom Rat</div>
+          <div id="boss-sub">Floor 1 of 5</div>
           <div class="hp-row">
-            <div class="hp-bar"><div id="rival-hp-fill" class="hp-fill rival"></div></div>
-            <div id="rival-hp-num" class="hp-num">16 HP</div>
-            <div id="rival-shield" class="shield-badge hidden"></div>
+            <div class="hp-bar big"><div id="boss-hp-fill" class="hp-fill boss"></div></div>
+            <div id="boss-hp-num" class="hp-num">22 HP</div>
+            <div id="boss-shield" class="shield-badge hidden"></div>
           </div>
+          <div id="intent" aria-live="polite"></div>
         </div>
-        <div id="ladder" aria-label="Ladder progress"></div>
       </div>
-      <div id="rival-hand" class="hand rival-hand" aria-label="Rival hand, face up"></div>
     </section>
 
-    <!-- Clash centre -->
-    <section id="clash-zone">
-      <div id="banner" class="hidden"></div>
-      <div id="clash-row">
-        <div id="clash-rival" class="clash-slot"></div>
-        <div id="vs-badge">VS</div>
-        <div id="clash-you" class="clash-slot"></div>
-      </div>
-      <div id="pot-row">
-        <span id="pot" class="hidden">STANDOFF POT +2</span>
-        <span id="streak" class="hidden"></span>
-        <span id="prompt">Pick a card — read the tell, throw the counter.</span>
+    <!-- Your board -->
+    <section id="board-zone">
+      <div id="board-label">YOUR BEASTS <span class="dim">— they attack left to right when you end the turn</span></div>
+      <div id="board"></div>
+      <div id="prompt-row">
+        <div id="prompt">Summon beasts, fuse pairs, then end the turn.</div>
+        <button id="btn-end" type="button" title="End turn (Space)">END TURN &#9654;</button>
       </div>
     </section>
 
     <!-- Player side -->
     <section id="you-zone">
-      <div id="you-hand" class="hand you-hand" aria-label="Your hand"></div>
-      <div class="fighter-head you">
-        <div class="fighter-meta">
-          <div id="you-name">YOU</div>
-          <div class="hp-row">
-            <div class="hp-bar"><div id="you-hp-fill" class="hp-fill you"></div></div>
-            <div id="you-hp-num" class="hp-num">28 HP</div>
-            <div id="you-shield" class="shield-badge hidden"></div>
-          </div>
+      <div id="you-bar">
+        <div id="you-name">YOU</div>
+        <div class="hp-row grow">
+          <div class="hp-bar"><div id="you-hp-fill" class="hp-fill you"></div></div>
+          <div id="you-hp-num" class="hp-num">30 HP</div>
         </div>
-        <div id="score-box">Score <span id="score">0</span><br><span id="deck-count"></span></div>
+        <div id="energy" aria-label="Energy"></div>
+        <div id="deck-count"></div>
+        <div id="score-box">Score <span id="score">0</span></div>
       </div>
+      <div id="hand" aria-label="Your hand"></div>
     </section>
   </main>
 
