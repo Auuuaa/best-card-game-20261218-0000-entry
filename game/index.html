@@ -3,57 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Gilded Menagerie — a clockwork card duel</title>
-<meta name="description" content="An art-deco clockwork zoo card game: play brass beasts into three enclosures, ring the bell, and out-curate six rival keepers.">
+<title>BEATS! — Fire beats Leaf. Leaf beats Tide. Tide beats Fire.</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="stage" aria-label="The Gilded Menagerie card game">
-  <div id="backdrop" aria-hidden="true">
-    <div class="sunburst"></div>
-    <div class="arch arch-left"></div>
-    <div class="arch arch-right"></div>
-    <div class="floor"></div>
-  </div>
-
+<div id="stage">
   <header id="topbar">
-    <div class="brand"><span class="brand-mark">✦</span> THE GILDED MENAGERIE <span class="brand-sub">est. 1927 · open-handed duels</span></div>
-    <div id="match-meta" class="match-meta"></div>
-    <nav class="top-actions" aria-label="Game actions">
-      <button id="btn-help" type="button" title="How to play (H)">? Rules</button>
-      <button id="btn-sound" type="button" title="Toggle sound (M)">♪ Sound on</button>
-      <button id="btn-restart" type="button" title="Restart match (R)">↻ Restart</button>
-    </nav>
+    <div id="logo">BEATS<span class="bang">!</span></div>
+    <div id="triangle" aria-label="Fire beats Leaf, Leaf beats Tide, Tide beats Fire">
+      <span class="chip fire">FIRE</span><span class="arrow">beats</span>
+      <span class="chip leaf">LEAF</span><span class="arrow">beats</span>
+      <span class="chip tide">TIDE</span><span class="arrow">beats</span>
+      <span class="chip fire">FIRE</span>
+    </div>
+    <div id="topbtns">
+      <button id="btn-help" type="button" title="How to play (H)">? Help</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">Sound: on</button>
+      <button id="btn-restart" type="button" title="Restart run (R)">Restart</button>
+    </div>
   </header>
 
-  <section id="rival-row" aria-label="Rival keeper and their open hand">
-    <div id="rival-plate" class="keeper-plate rival"></div>
-    <div id="rival-hand" class="rival-hand"></div>
-    <div id="intent" class="intent"></div>
-  </section>
+  <main id="arena">
+    <!-- Rival side -->
+    <section id="rival-zone">
+      <div class="fighter-head">
+        <div id="rival-portrait" aria-hidden="true"></div>
+        <div class="fighter-meta">
+          <div id="rival-name">Pip the Sprout</div>
+          <div id="rival-tell">Tell: Pip loves LEAF — expect it often.</div>
+          <div class="hp-row">
+            <div class="hp-bar"><div id="rival-hp-fill" class="hp-fill rival"></div></div>
+            <div id="rival-hp-num" class="hp-num">16 HP</div>
+            <div id="rival-shield" class="shield-badge hidden"></div>
+          </div>
+        </div>
+        <div id="ladder" aria-label="Ladder progress"></div>
+      </div>
+      <div id="rival-hand" class="hand rival-hand" aria-label="Rival hand, face up"></div>
+    </section>
 
-  <section id="board" aria-label="The three enclosures"></section>
+    <!-- Clash centre -->
+    <section id="clash-zone">
+      <div id="banner" class="hidden"></div>
+      <div id="clash-row">
+        <div id="clash-rival" class="clash-slot"></div>
+        <div id="vs-badge">VS</div>
+        <div id="clash-you" class="clash-slot"></div>
+      </div>
+      <div id="pot-row">
+        <span id="pot" class="hidden">STANDOFF POT +2</span>
+        <span id="streak" class="hidden"></span>
+        <span id="prompt">Pick a card — read the tell, throw the counter.</span>
+      </div>
+    </section>
 
-  <div id="ticker" aria-live="polite"></div>
+    <!-- Player side -->
+    <section id="you-zone">
+      <div id="you-hand" class="hand you-hand" aria-label="Your hand"></div>
+      <div class="fighter-head you">
+        <div class="fighter-meta">
+          <div id="you-name">YOU</div>
+          <div class="hp-row">
+            <div class="hp-bar"><div id="you-hp-fill" class="hp-fill you"></div></div>
+            <div id="you-hp-num" class="hp-num">28 HP</div>
+            <div id="you-shield" class="shield-badge hidden"></div>
+          </div>
+        </div>
+        <div id="score-box">Score <span id="score">0</span><br><span id="deck-count"></span></div>
+      </div>
+    </section>
+  </main>
 
-  <section id="player-row" aria-label="Your hand">
-    <div id="player-plate" class="keeper-plate player"></div>
-    <div id="player-hand" class="player-hand"></div>
-    <div id="bell-box">
-      <button id="btn-bell" type="button" title="End turn: every beast strikes (Space)">
-        <span class="bell-icon">🔔</span>
-        <span class="bell-label">Ring the Bell</span>
-        <span class="bell-sub">every beast strikes · Space</span>
-      </button>
-      <div id="hint" class="hint"></div>
-    </div>
-  </section>
-
-  <div id="fx" aria-hidden="true"></div>
-  <div id="overlay"></div>
-</main>
-<noscript><p style="padding:40px;font-family:Georgia,serif;font-size:20px;color:#f6ead2">
-  The Gilded Menagerie needs JavaScript to wind its clockwork beasts. Please enable it and reload.</p></noscript>
+  <!-- Overlays: title / draft / win / loss / help -->
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+  <div id="fx-layer" aria-hidden="true"></div>
+</div>
 <script src="game.js"></script>
 </body>
 </html>
