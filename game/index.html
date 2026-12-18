@@ -3,72 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FUSE OR DIE — Merge pairs. Evolve monsters. Slay the Hollow King.</title>
+<title>BUST OR BURN — Get closer to 21 than the Devil. Don't bust.</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stage">
+<main id="stage" aria-label="Bust or Burn card table">
+  <div id="felt"></div>
+  <div id="embers" aria-hidden="true"></div>
+
   <header id="topbar">
-    <div id="logo">FUSE<span class="or"> or </span>DIE</div>
-    <div id="tagline">Merge pairs &middot; Evolve monsters &middot; Slay the Hollow King</div>
-    <div id="ladder" aria-label="Tower progress"></div>
-    <div id="topbtns">
-      <button id="btn-help" type="button" title="How to play (H)">? Help</button>
-      <button id="btn-mute" type="button" title="Sound on/off (M)">Sound: on</button>
-      <button id="btn-restart" type="button" title="Restart run (R)">Restart</button>
-    </div>
+    <div id="brand">BUST <span>OR</span> BURN</div>
+    <div id="ladder" aria-label="Devil ladder"></div>
+    <div id="chips" title="Soul chips won">🪙 <b id="chip-count">0</b></div>
   </header>
 
-  <main id="arena">
-    <!-- Boss side -->
-    <section id="boss-zone">
-      <div id="boss-card">
-        <div id="boss-art" aria-hidden="true"></div>
-        <div id="boss-meta">
-          <div id="boss-name">Gloom Rat</div>
-          <div id="boss-sub">Floor 1 of 5</div>
-          <div class="hp-row">
-            <div class="hp-bar big"><div id="boss-hp-fill" class="hp-fill boss"></div></div>
-            <div id="boss-hp-num" class="hp-num">22 HP</div>
-            <div id="boss-shield" class="shield-badge hidden"></div>
-          </div>
-          <div id="intent" aria-live="polite"></div>
-        </div>
+  <section id="devil-zone">
+    <div id="devil-face" aria-hidden="true"></div>
+    <div id="devil-plate">
+      <div id="devil-name">MEPHISTO</div>
+      <div class="hp-row"><span class="hp-label">DEVIL HP</span>
+        <div class="hp-bar devil"><div id="devil-hp-fill"></div><b id="devil-hp-text">40</b></div>
       </div>
-    </section>
+      <div id="devil-tell">HITS ON 16 · STANDS ON 17</div>
+    </div>
+    <div id="devil-hand" class="hand" aria-label="Devil hand"></div>
+    <div id="devil-total" class="total devil">16</div>
+  </section>
 
-    <!-- Your board -->
-    <section id="board-zone">
-      <div id="board-label">YOUR BEASTS <span class="dim">— they attack left to right when you end the turn</span></div>
-      <div id="board"></div>
-      <div id="prompt-row">
-        <div id="prompt">Summon beasts, fuse pairs, then end the turn.</div>
-        <button id="btn-end" type="button" title="End turn (Space)">END TURN &#9654;</button>
+  <section id="center">
+    <div id="versus">YOU <b id="vs-you">18</b> <span>vs</span> DEVIL <b id="vs-devil">16</b> <span>· TARGET</span> <b class="gold">21</b></div>
+    <div id="banner">Your move — hit, stand, or double?</div>
+    <div id="wager-row">
+      <span>WAGER</span>
+      <button class="wager" data-wager="5">5</button>
+      <button class="wager on" data-wager="10">10</button>
+      <button class="wager" data-wager="20">20</button>
+      <span id="wager-note">win the hand = devil takes the wager in damage</span>
+    </div>
+  </section>
+
+  <section id="player-zone">
+    <div id="player-plate">
+      <div id="player-name">YOU · SOUL <span id="shield-badge" hidden>🛡 SHIELDED</span></div>
+      <div class="hp-row"><span class="hp-label">YOUR HP</span>
+        <div class="hp-bar player"><div id="player-hp-fill"></div><b id="player-hp-text">60</b></div>
       </div>
-    </section>
+      <div id="suit-legend">♥ heal &nbsp; ♦ chips &nbsp; ♠ shield &nbsp; ♣ +damage</div>
+    </div>
+    <div id="player-hand" class="hand" aria-label="Your hand"></div>
+    <div id="player-total" class="total player">18</div>
+  </section>
 
-    <!-- Player side -->
-    <section id="you-zone">
-      <div id="you-bar">
-        <div id="you-name">YOU</div>
-        <div class="hp-row grow">
-          <div class="hp-bar"><div id="you-hp-fill" class="hp-fill you"></div></div>
-          <div id="you-hp-num" class="hp-num">30 HP</div>
-        </div>
-        <div id="energy" aria-label="Energy"></div>
-        <div id="deck-count"></div>
-        <div id="score-box">Score <span id="score">0</span></div>
-      </div>
-      <div id="hand" aria-label="Your hand"></div>
-    </section>
-  </main>
+  <nav id="actions">
+    <button id="btn-hit" class="act hit">HIT <kbd>H</kbd><small>draw a card</small></button>
+    <button id="btn-stand" class="act stand">STAND <kbd>S</kbd><small>devil plays</small></button>
+    <button id="btn-double" class="act double">DOUBLE <kbd>D</kbd><small>1 card · 2× damage</small></button>
+  </nav>
 
-  <!-- Overlays: title / draft / win / loss / help -->
-  <div id="overlay" class="hidden">
+  <aside id="powers" aria-label="Power cards">
+    <div class="powers-title">POWER CARDS</div>
+    <button class="power" id="pow-wild"><b>★ WILD</b><span>counts as the best value</span><em id="pow-wild-n">×1</em><kbd>1</kbd></button>
+    <button class="power" id="pow-swap"><b>⇄ SWAP</b><span>trade last cards</span><em id="pow-swap-n">×1</em><kbd>2</kbd></button>
+    <button class="power" id="pow-burn"><b>🔥 BURN</b><span>discard last, draw new</span><em id="pow-burn-n">×0</em><kbd>3</kbd></button>
+  </aside>
+
+  <div id="floaters" aria-hidden="true"></div>
+
+  <div id="overlay" hidden>
     <div id="overlay-card"></div>
   </div>
-  <div id="fx-layer" aria-hidden="true"></div>
-</div>
+
+  <footer id="hint">H hit · S stand · D double · 1–3 powers · Enter deal · ? help · M mute · R restart</footer>
+</main>
+<script src="cards.js"></script>
+<script src="devils.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
